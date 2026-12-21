@@ -27,17 +27,42 @@ summary{font-weight:700;cursor:pointer}details p{color:#43536a;margin:10px 0 0}
 .final{background:var(--bg);color:#fff;text-align:center;padding:72px 0}.final p{opacity:.9;max-width:600px;margin:0 auto 30px}
 footer{background:#0b1220;color:#cbd5e1;text-align:center;padding:28px 20px;font-size:.92rem}
 @media(max-width:560px){nav{flex-direction:column;text-align:center}.hero{padding:52px 0 64px}section{padding:48px 0}}
+
+.formsec{background:var(--soft)} .formcard{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 10px 30px #0f172a18;text-align:left}
+.formcard label{display:block;font-weight:700;margin:0 0 6px} .formcard .field{margin-bottom:18px}
+.formcard input,.formcard select,.formcard textarea{width:100%;padding:13px 14px;border:2px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff;color:#17202b}
+.formcard input:focus,.formcard select:focus,.formcard textarea:focus{outline:none;border-color:var(--ac)}
+.formcard button{width:100%;border:0;cursor:pointer;background:var(--ac);color:#111827;font-weight:800;padding:16px;border-radius:999px;font-size:1.05rem}
+.formcard button:hover{filter:brightness(1.06)} .demo-note{font-size:.9rem;color:#52606f;text-align:center;margin:14px 0 0}
+.success{display:none;background:#dcfce7;border:2px solid #22c55e;color:#14532d;border-radius:16px;padding:20px;text-align:center;font-weight:700;margin-top:20px}
+.success.show{display:block} html{scroll-behavior:smooth}
 </style></head><body>
 <header><div class="wrap"><nav><div class="brand">🎯 Método Foco Digital</div><div class="tag">Produto digital · página-modelo</div></nav></div></header>
 <main>
 <div class="hero"><div class="wrap"><span class="badge">Página-modelo de demonstração · negócio fictício</span>
 <h1>Organize seus estudos e avance todos os dias</h1><p>Um plano simples, semana a semana, para sair do acúmulo de material e estudar com constância, mesmo com pouco tempo por dia.</p><a class="btn" href="#contato">Quero começar agora</a>
-<div class="note">Botão ilustrativo — numa página real, ele abre o WhatsApp ou formulário do negócio.</div></div></div>
+<div class="note">Toque no botão e teste o formulário de demonstração no fim da página.</div></div></div>
 <section><div class="wrap"><h2>O que você encontra aqui</h2><p class="lead">Serviços apresentados de forma simples, para o cliente entender rápido e chamar sem pensar duas vezes.</p>
 <div class="grid"><article class="card"><div class="ico">🎬</div><h3>Aulas diretas</h3><p>Vídeos curtos e objetivos, sem enrolação, para assistir no celular.</p></article><article class="card"><div class="ico">🗓️</div><h3>Plano semanal</h3><p>O que estudar em cada dia, já organizado para você só seguir.</p></article><article class="card"><div class="ico">💬</div><h3>Comunidade de apoio</h3><p>Tire dúvidas e mantenha o ritmo junto com outros alunos.</p></article></div></div></section>
 <section class="steps"><div class="wrap"><h2>Como funciona</h2><p class="lead">Três passos, sem complicação.</p><ol><li><strong>Acesse a plataforma</strong><span>Login liberado logo após a confirmação, no celular ou computador.</span></li><li><strong>Siga o plano da semana</strong><span>Aulas e exercícios na ordem certa, um dia de cada vez.</span></li><li><strong>Revise e avance</strong><span>Flashcards e questões para fixar antes de seguir.</span></li></ol></div></section>
 <section><div class="wrap"><h2>Perguntas frequentes</h2><p class="lead">As dúvidas mais comuns, respondidas antes mesmo de o cliente chamar.</p><details><summary>Serve para quem tem pouco tempo?</summary><p>Sim. O plano foi pensado para sessões curtas e constantes, não maratonas.</p></details><details><summary>Por quanto tempo tenho acesso?</summary><p>O acesso e as condições aparecem na oferta antes da compra, sem letra miúda.</p></details><details><summary>E se eu não gostar?</summary><p>A garantia e o prazo de reembolso ficam descritos na página de compra.</p></details></div></section>
-<div class="final" id="contato"><div class="wrap"><h2>Pronto para começar?</h2><p>Numa página real, este é o ponto em que o cliente clica e conversa direto com o negócio.</p><a class="btn" href="#contato">Quero começar agora</a></div></div>
+<section class="formsec" id="contato"><div class="wrap"><h2>Quero começar (demonstração)</h2><p class="lead">Preencha como um aluno de verdade faria e veja o funcionamento.</p>
+<form class="formcard" id="demo-form" novalidate>
+<div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Ex.: Ana Oliveira" required minlength="2" autocomplete="name"></div>
+<div class="field"><label for="email">Seu e-mail (de exemplo)</label><input id="email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email"></div>
+<div class="field"><label for="interesse">Seu maior interesse</label><select id="interesse" name="interesse" required><option value="">Escolha uma opção</option><option>Aulas diretas</option><option>Plano semanal de estudos</option><option>Comunidade de apoio</option></select></div>
+<button type="submit">Quero começar agora (demonstração)</button>
+<p class="demo-note">Formulário de demonstração: ao enviar, nada é enviado nem guardado. Numa página real, os dados iriam para o WhatsApp ou e-mail do negócio.</p>
+<div class="success" id="demo-success" role="status"></div>
+</form></div></section>
+<script>
+document.getElementById('demo-form').addEventListener('submit',function(e){e.preventDefault();
+if(!this.checkValidity()){this.reportValidity();return;}
+var nome=(document.getElementById('nome')||{}).value||'';
+var s=document.getElementById('demo-success');
+s.textContent='✅ Demonstração concluída'+(nome?', '+nome.split(' ')[0]:'')+'! Numa página real, seu pedido seria enviado agora. Aqui nada foi enviado nem guardado.';
+s.classList.add('show');s.scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
 </main>
 <footer>Página-modelo criada por José Guilherme para portfólio de freelancer. Negócio fictício, sem telefone ou endereço reais.</footer>
 </body></html>
