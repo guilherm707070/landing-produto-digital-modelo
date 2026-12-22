@@ -1,13 +1,14 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bolso em Ordem — Página-modelo</title><meta name="description" content="Página-modelo de demonstração de produto digital fictício: guia de organização financeira com módulos, preço de exemplo e garantia.">
 <meta property="og:title" content="Bolso em Ordem — Página-modelo"><meta property="og:description" content="Página-modelo de demonstração de produto digital fictício: guia de organização financeira com módulos, preço de exemplo e garantia."><meta property="og:type" content="website"><meta property="og:url" content="https://guilherm707070.github.io/landing-produto-digital-modelo/">
+<meta property="og:image" content="https://guilherm707070.github.io/landing-produto-digital-modelo/og-image.svg"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bolso em Ordem — Página-modelo">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EJ%3C/text%3E%3C/svg%3E"><style>
 :root{--radius:20px;--shadow:0 18px 44px rgba(0,0,0,.16);--accent:#b45309;--panel:rgba(127,127,127,.08);--line2:rgba(127,127,127,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Archivo,Arial,Helvetica,sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1140px;margin:auto;padding:0 22px}
 header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
-.nav{gap:18px}.navlinks{display:flex;gap:22px;font-weight:700}.navlinks a{text-decoration:none;opacity:.88}.navlinks a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav{gap:18px}.navlinks{display:flex;gap:22px;font-weight:700}.navlinks a{text-decoration:none;opacity:.88;display:inline-flex;align-items:center;min-height:44px;padding:10px 2px}.navlinks a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .eyebrow{display:block;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.22)}
@@ -24,7 +25,7 @@ h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.15em 0 .45em;lett
 .scene{position:relative;overflow:hidden;min-height:320px;display:grid;place-content:center;gap:14px;box-shadow:var(--shadow)}
 .scene small{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.78}
 details{border-radius:16px;padding:18px 20px;margin:12px 0}
-summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:32px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;padding:6px 0}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--accent);transition:transform .2s ease}
 details[open] summary::after{transform:rotate(45deg)}details p{margin:.7em 0 .2em}
 form{display:grid;gap:16px;max-width:600px;background:var(--panel);border:1px solid var(--line2);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
@@ -91,10 +92,22 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 rv.forEach(el=>io.observe(el))} 
 </script>
 <script>
-document.querySelectorAll('input[type=date]').forEach(i=>{i.min=new Date().toISOString().split('T')[0]});
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-const nome=(f.querySelector('[name=nome]')||{}).value||'';
-const s=f.querySelector('.success');s.style.display='block';
-s.textContent='Obrigado'+(nome?', '+nome.split(' ')[0]:'')+'! Demonstração concluída: nada foi enviado nem guardado. Numa página real, este pedido chegaria ao negócio.';
-s.scrollIntoView({behavior:'smooth',block:'center'});}));
+function fmtLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function hojeLocal(){var d=new Date();d.setHours(0,0,0,0);return d}
+document.querySelectorAll('input[type=date]').forEach(function(i){var off=parseInt(i.dataset.minOffset||'0',10);var d=hojeLocal();d.setDate(d.getDate()+off);i.min=fmtLocal(d)});
+document.querySelectorAll('input[name=whatsapp]').forEach(function(i){i.addEventListener('input',function(){i.setCustomValidity('')})});
+function erroForm(f){
+ var w=f.querySelector('[name=whatsapp]');
+ if(w){var dig=w.value.replace(/\D/g,'');if(dig.length<10||dig.length>11)return 'Confira o WhatsApp: informe DDD + número, com 10 ou 11 dígitos.'}
+ var dt=f.querySelector('input[type=date]');
+ if(dt&&dt.value&&dt.min&&dt.value<dt.min)return 'Confira a data: escolha um dia a partir de '+dt.min.split('-').reverse().join('/')+'.';
+ 
+ return ''}
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+var erro=erroForm(f);var s=f.querySelector('.success');
+if(erro){s.style.display='block';s.style.background='#fee2e2';s.style.color='#7f1d1d';s.textContent=erro;s.scrollIntoView({behavior:'smooth',block:'center'});return}
+var nome=(f.querySelector('[name=nome]')||{}).value||'';
+s.style.display='block';s.style.background='';s.style.color='';
+s.textContent='Obrigado'+(nome?', '+nome.split(' ')[0]:'')+'! Demonstração concluída: nada foi enviado nem guardado. Numa página real, você receberia o acesso ao guia no seu e-mail logo após o pagamento.';
+s.scrollIntoView({behavior:'smooth',block:'center'});})});
 </script></body></html>
