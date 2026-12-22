@@ -1,68 +1,70 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Método Foco Digital — Página-modelo</title><meta name="description" content="Um plano simples, semana a semana, para sair do acúmulo de material e estudar com constância, mesmo com pouco tempo por dia.">
-<style>
-*{box-sizing:border-box}:root{--bg:#1e3a8a;--ac:#38bdf8;--soft:#eff6ff}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17202b;background:#fff;line-height:1.55}
-.wrap{max-width:1060px;margin:auto;padding:0 20px}
-header{background:var(--bg);color:#fff}nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}
-.brand{font-weight:800;font-size:1.15rem;letter-spacing:.02em}.tag{opacity:.85;font-size:.92rem}
-.hero{background:linear-gradient(160deg,var(--bg),#00000088),var(--bg);color:#fff;padding:72px 0 84px;text-align:center}
-.badge{display:inline-block;border:1px solid #ffffff66;border-radius:999px;padding:6px 14px;font-size:.85rem;margin-bottom:20px}
-h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;margin:0 auto 18px;max-width:820px}
-.hero p{font-size:clamp(1.05rem,2.5vw,1.3rem);opacity:.92;max-width:680px;margin:0 auto 32px}
-.btn{display:inline-block;background:var(--ac);color:#111827;font-weight:800;padding:16px 34px;border-radius:999px;text-decoration:none;font-size:1.05rem;box-shadow:0 10px 28px #0005}
-.btn:hover{filter:brightness(1.06)}.note{margin-top:16px;font-size:.9rem;opacity:.8}
-section{padding:64px 0}h2{font-size:clamp(1.7rem,4vw,2.5rem);text-align:center;margin:0 0 12px}
-.lead{text-align:center;color:#52606f;max-width:640px;margin:0 auto 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--soft);border-radius:20px;padding:28px}.ico{font-size:2rem;margin-bottom:12px}
-.card h3{margin:0 0 8px;font-size:1.2rem}.card p{margin:0;color:#43536a}
-.steps{background:#f7f9fc}.steps ol{list-style:none;counter-reset:s;max-width:720px;margin:0 auto;padding:0;display:grid;gap:14px}
-.steps li{counter-increment:s;background:#fff;border-radius:16px;padding:20px 20px 20px 76px;position:relative;box-shadow:0 4px 18px #0f172a12}
-.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--ac);font-weight:800;display:grid;place-items:center}
-.steps strong{display:block;font-size:1.08rem}.steps span{color:#52606f}
-details{max-width:760px;margin:0 auto 12px;background:var(--soft);border-radius:14px;padding:18px 22px}
-summary{font-weight:700;cursor:pointer}details p{color:#43536a;margin:10px 0 0}
-.final{background:var(--bg);color:#fff;text-align:center;padding:72px 0}.final p{opacity:.9;max-width:600px;margin:0 auto 30px}
-footer{background:#0b1220;color:#cbd5e1;text-align:center;padding:28px 20px;font-size:.92rem}
-@media(max-width:560px){nav{flex-direction:column;text-align:center}.hero{padding:52px 0 64px}section{padding:48px 0}}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolso em Ordem — Página-modelo</title><meta name="description" content="Página-modelo de demonstração de produto digital fictício: guia de organização financeira com módulos, preço de exemplo e garantia.">
+<meta property="og:title" content="Bolso em Ordem — Página-modelo"><meta property="og:description" content="Página-modelo de demonstração de produto digital fictício: guia de organização financeira com módulos, preço de exemplo e garantia."><meta property="og:type" content="website"><meta property="og:url" content="https://guilherm707070.github.io/landing-produto-digital-modelo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EJ%3C/text%3E%3C/svg%3E"><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Archivo,Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border-radius:18px;padding:22px}.price{font-size:1.7rem;font-weight:900}
+section{padding:56px 0}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:.35em 0}h2{font-size:clamp(1.5rem,4vw,2.3rem);margin:.2em 0 .4em}
+form{display:grid;gap:14px;max-width:560px}label{font-weight:700;display:grid;gap:6px}
+input,select,textarea{padding:13px;border-radius:12px;border:2px solid #9ca3af;font:inherit;width:100%;background:#fff;color:#111}
+.success{display:none;padding:16px;border-radius:14px;background:#dcfce7;color:#14532d;font-weight:700}
+.sticky{display:none}
+footer{padding:34px 0 96px;text-align:center}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding:40px 0}
+.sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:50;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}}
 
-.formsec{background:var(--soft)} .formcard{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 10px 30px #0f172a18;text-align:left}
-.formcard label{display:block;font-weight:700;margin:0 0 6px} .formcard .field{margin-bottom:18px}
-.formcard input,.formcard select,.formcard textarea{width:100%;padding:13px 14px;border:2px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff;color:#17202b}
-.formcard input:focus,.formcard select:focus,.formcard textarea:focus{outline:none;border-color:var(--ac)}
-.formcard button{width:100%;border:0;cursor:pointer;background:var(--ac);color:#111827;font-weight:800;padding:16px;border-radius:999px;font-size:1.05rem}
-.formcard button:hover{filter:brightness(1.06)} .demo-note{font-size:.9rem;color:#52606f;text-align:center;margin:14px 0 0}
-.success{display:none;background:#dcfce7;border:2px solid #22c55e;color:#14532d;border-radius:16px;padding:20px;text-align:center;font-weight:700;margin-top:20px}
-.success.show{display:block} html{scroll-behavior:smooth}
+body{background:#f6f8f4;color:#12241a}header{position:sticky;top:0;background:rgba(246,248,244,.96);z-index:40}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.brand{font-size:1.3rem;font-weight:900}.brand b{color:#e8a13a}
+.green{background:#0d7a52;color:#fff}.ghost{border-color:#0d7a52;color:#0d5c3f;background:transparent}
+.badge{background:#d7efdf;color:#0d5c3f}.card{background:#fff;border:1px solid #d9e6da}.dark{background:#12241a;color:#eaf4ec}
+.price{color:#0d5c3f}.scene{font-size:5rem;text-align:center;padding:44px 20px;background:linear-gradient(150deg,#d7efdf,#fff);border-radius:26px}
+.check li{margin:8px 0}details{background:#fff;border:1px solid #d9e6da;border-radius:14px;padding:16px;margin:10px 0}summary{font-weight:800;cursor:pointer}
+.offer{max-width:520px;margin:auto;text-align:center;border:3px solid #0d7a52}s{color:#6b7280}
+footer{color:#374151}footer a{color:#0d5c3f;font-weight:700}
 </style></head><body>
-<header><div class="wrap"><nav><div class="brand">🎯 Método Foco Digital</div><div class="tag">Produto digital · página-modelo</div></nav></div></header>
-<main>
-<div class="hero"><div class="wrap"><span class="badge">Página-modelo de demonstração · negócio fictício</span>
-<h1>Organize seus estudos e avance todos os dias</h1><p>Um plano simples, semana a semana, para sair do acúmulo de material e estudar com constância, mesmo com pouco tempo por dia.</p><a class="btn" href="#contato">Quero começar agora</a>
-<div class="note">Toque no botão e teste o formulário de demonstração no fim da página.</div></div></div>
-<section><div class="wrap"><h2>O que você encontra aqui</h2><p class="lead">Serviços apresentados de forma simples, para o cliente entender rápido e chamar sem pensar duas vezes.</p>
-<div class="grid"><article class="card"><div class="ico">🎬</div><h3>Aulas diretas</h3><p>Vídeos curtos e objetivos, sem enrolação, para assistir no celular.</p></article><article class="card"><div class="ico">🗓️</div><h3>Plano semanal</h3><p>O que estudar em cada dia, já organizado para você só seguir.</p></article><article class="card"><div class="ico">💬</div><h3>Comunidade de apoio</h3><p>Tire dúvidas e mantenha o ritmo junto com outros alunos.</p></article></div></div></section>
-<section class="steps"><div class="wrap"><h2>Como funciona</h2><p class="lead">Três passos, sem complicação.</p><ol><li><strong>Acesse a plataforma</strong><span>Login liberado logo após a confirmação, no celular ou computador.</span></li><li><strong>Siga o plano da semana</strong><span>Aulas e exercícios na ordem certa, um dia de cada vez.</span></li><li><strong>Revise e avance</strong><span>Flashcards e questões para fixar antes de seguir.</span></li></ol></div></section>
-<section><div class="wrap"><h2>Perguntas frequentes</h2><p class="lead">As dúvidas mais comuns, respondidas antes mesmo de o cliente chamar.</p><details><summary>Serve para quem tem pouco tempo?</summary><p>Sim. O plano foi pensado para sessões curtas e constantes, não maratonas.</p></details><details><summary>Por quanto tempo tenho acesso?</summary><p>O acesso e as condições aparecem na oferta antes da compra, sem letra miúda.</p></details><details><summary>E se eu não gostar?</summary><p>A garantia e o prazo de reembolso ficam descritos na página de compra.</p></details></div></section>
-<section class="formsec" id="contato"><div class="wrap"><h2>Quero começar (demonstração)</h2><p class="lead">Preencha como um aluno de verdade faria e veja o funcionamento.</p>
-<form class="formcard" id="demo-form" novalidate>
-<div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Ex.: Ana Oliveira" required minlength="2" autocomplete="name"></div>
-<div class="field"><label for="email">Seu e-mail (de exemplo)</label><input id="email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email"></div>
-<div class="field"><label for="interesse">Seu maior interesse</label><select id="interesse" name="interesse" required><option value="">Escolha uma opção</option><option>Aulas diretas</option><option>Plano semanal de estudos</option><option>Comunidade de apoio</option></select></div>
-<button type="submit">Quero começar agora (demonstração)</button>
-<p class="demo-note">Formulário de demonstração: ao enviar, nada é enviado nem guardado. Numa página real, os dados iriam para o WhatsApp ou e-mail do negócio.</p>
-<div class="success" id="demo-success" role="status"></div>
-</form></div></section>
+<header><div class="wrap nav"><span class="brand">Bolso <b>em Ordem</b></span><a class="btn green" href="#preco">Quero começar</a></div></header>
+<main><section><div class="wrap grid g2" style="align-items:center"><div>
+<span class="badge">Modelo demonstrativo · produto fictício</span>
+<p><strong>Guia prático + planilha pronta</strong></p>
+<h1>Organize seu dinheiro em <span style="color:#0d7a52">30 dias</span>, um passo por dia</h1>
+<p>Sem fórmula mágica e sem planilha complicada: um passo curto por dia para saber para onde seu dinheiro vai.</p>
+<p><a class="btn green" href="#preco">Quero o guia por R$ 29,90</a> <a class="btn ghost" href="#conteudo">Ver o conteúdo</a></p>
+<p>✓ Acesso imediato &nbsp; ✓ Garantia de 7 dias &nbsp; ✓ Pix ou cartão</p>
+</div><div class="scene" aria-hidden="true">💰📒✅</div></div></section>
+<section><div class="wrap"><h2>Isso foi feito para você se…</h2><div class="grid g2">
+<div class="card">✓ Seu salário some em 2 semanas</div><div class="card">✓ Você desistiu de planilha complicada</div>
+<div class="card">✓ Quer uma reserva, mas nunca sobra</div><div class="card">✓ Precisa de passo a passo curto</div></div></div></section>
+<section id="conteudo"><div class="wrap"><h2>O que você recebe</h2><div class="grid g4">
+<div class="card dark"><h3>Módulo 1</h3><p>O retrato do seu mês</p></div>
+<div class="card dark"><h3>Módulo 2</h3><p>Cortes que não doem</p></div>
+<div class="card dark"><h3>Módulo 3</h3><p>Contas sob controle</p></div>
+<div class="card dark"><h3>Módulo 4</h3><p>Sua primeira reserva</p></div></div>
+<p><strong>Bônus:</strong> planilha pronta + checklist de 30 dias.</p></div></section>
+<section id="preco"><div class="wrap"><h2 style="text-align:center">Comece hoje</h2><p style="text-align:center">Pagamento único, sem mensalidade. <em>Preço de exemplo.</em></p>
+<div class="card offer"><p><s>De R$ 59,90</s></p><p class="price" style="font-size:3rem;margin:0">R$ 29,90</p><p>ou 3x de R$ 10,63 no cartão</p>
+<ul class="check" style="text-align:left"><li>Guia em PDF</li><li>Planilha + checklist de 30 dias</li><li>Acesso imediato</li><li>Garantia de 7 dias</li></ul>
+<a class="btn green" href="#comecar" style="display:block">Quero organizar meu dinheiro</a></div>
+<h2 style="margin-top:44px">Perguntas frequentes</h2>
+<details><summary>Como recebo?</summary><p>Por e-mail, em minutos após o Pix ou a confirmação do cartão.</p></details>
+<details><summary>Preciso saber planilha?</summary><p>Não: a planilha já vem pronta, é só preencher.</p></details>
+<details><summary>E se não servir para mim?</summary><p>Garantia de 7 dias com reembolso.</p></details>
+<p><small>* Produto, preços e condições de exemplo neste modelo demonstrativo.</small></p></div></section>
+<section id="comecar"><div class="wrap"><h2>Começar agora (demonstração)</h2>
+<form><label>Seu nome<input name="nome" required autocomplete="name" placeholder="Ex.: Maria Silva"></label><label>Seu e-mail<input type="email" name="email" required placeholder="voce@exemplo.com"></label><label>Seu maior interesse<select name="interesse" required><option value="">Escolha</option><option>Sair do aperto no fim do mês</option><option>Montar uma reserva</option><option>Controlar contas e cartões</option></select></label><button class="btn" type="submit">Quero começar</button><p class="success" role="status"></p></form>
+</div></section></main>
+<footer><div class="wrap"><p>Página-modelo de demonstração · produto fictício, criada por José Guilherme.</p>
+<p><a href="https://guilherm707070.github.io/portfolio-landing-pages/">← Ver portfólio de José Guilherme</a></p></div></footer>
+<a class="btn green sticky" href="#preco">Quero o guia</a>
 <script>
-document.getElementById('demo-form').addEventListener('submit',function(e){e.preventDefault();
-if(!this.checkValidity()){this.reportValidity();return;}
-var nome=(document.getElementById('nome')||{}).value||'';
-var s=document.getElementById('demo-success');
-s.textContent='✅ Demonstração concluída'+(nome?', '+nome.split(' ')[0]:'')+'! Numa página real, seu pedido seria enviado agora. Aqui nada foi enviado nem guardado.';
-s.classList.add('show');s.scrollIntoView({behavior:'smooth',block:'center'});});
-</script>
-</main>
-<footer>Página-modelo criada por José Guilherme para portfólio de freelancer. Negócio fictício, sem telefone ou endereço reais.</footer>
-</body></html>
+document.querySelectorAll('input[type=date]').forEach(i=>{i.min=new Date().toISOString().split('T')[0]});
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+const nome=(f.querySelector('[name=nome]')||{}).value||'';
+const s=f.querySelector('.success');s.style.display='block';
+s.textContent='Obrigado'+(nome?', '+nome.split(' ')[0]:'')+'! Demonstração concluída: nada foi enviado nem guardado. Numa página real, este pedido chegaria ao negócio.';
+s.scrollIntoView({behavior:'smooth',block:'center'});}));
+</script></body></html>
